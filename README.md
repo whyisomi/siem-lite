@@ -2,7 +2,7 @@
 
 [![Tests](https://github.com/whyisomi/siem-lite/actions/workflows/test.yml/badge.svg)](https://github.com/whyisomi/siem-lite/actions/workflows/test.yml)
 
-![Дашборд SIEMLite](docs/dashboard.png)
+![Дашборд SIEMLite](docs/demo.gif)
 
 
 Мини-SIEM на чистом Python: парсит логи SSH (auth.log) и nginx (access.log),

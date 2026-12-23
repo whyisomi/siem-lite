@@ -1,5 +1,10 @@
 # SIEMLite — анализатор логов безопасности
 
+[![Tests](https://github.com/whyisomi/siem-lite/actions/workflows/test.yml/badge.svg)](https://github.com/whyisomi/siem-lite/actions/workflows/test.yml)
+
+![Дашборд SIEMLite](docs/dashboard.png)
+
+
 Мини-SIEM на чистом Python: парсит логи SSH (auth.log) и nginx (access.log),
 ищет признаки атак и собирает HTML-дашборд со статистикой. Без зависимостей.
 
@@ -27,6 +32,15 @@ python3 siem_lite.py auth.log --brute-threshold 5 --window-minutes 5 --fail-on-c
 - **syslog/sshd**: `Dec 23 13:22:01 host sshd[123]: Failed password for invalid user admin from 1.2.3.4 port ...` и `Accepted password ...`
 - **nginx combined**: `1.2.3.4 - user [23/Dec/2026:13:22:01 +0400] "GET / HTTP/1.1" 200 ...`
 - Строки неизвестного формата пропускаются и считаются в статистике (`skipped_lines`).
+
+## Пример вывода
+
+```
+Событий: 86 (пропущено строк: 0), алертов: 5
+[CRITICAL] success_after_bruteforce 203.0.113.66: Успешный вход 'root' после 15 неудачных попыток с того же IP
+[CRITICAL] brute_force 203.0.113.66: 11 неудачных входов за 10 мин (порог 10), пользователи: admin, root
+[WARNING ] http_scanning 203.0.113.99: 40 запросов с 404 по 40 разным путям (перебор URL)
+```
 
 ## Тесты
 

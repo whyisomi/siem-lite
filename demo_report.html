@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<title>SIEMLite — отчёт по логам</title>
+<style>body{font-family:system-ui,sans-serif;background:#0f1419;color:#e6edf3;margin:2rem}
+h1,h2{color:#58a6ff} .cards{display:flex;gap:1rem;flex-wrap:wrap}
+.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:1rem 1.5rem}
+.card b{font-size:1.6rem;display:block} table{border-collapse:collapse;margin:.5rem 0 1.5rem}
+th,td{border:1px solid #30363d;padding:.4rem .7rem;text-align:left}
+.bar-row{display:flex;align-items:center;gap:.5rem;margin:.2rem 0}
+.bar-row span{width:150px;font-size:.85rem} .bar{background:#58a6ff;height:14px;min-width:2px}
+footer{opacity:.7;margin-top:2rem}</style></head><body>
+<h1>SIEMLite — отчёт по логам</h1>
+<p>Источники: sample_logs/auth.log, sample_logs/access.log</p>
+<div class="cards">
+<div class="card"><b>86</b>событий</div>
+<div class="card"><b>37</b>неудачных входов</div>
+<div class="card"><b>4</b>успешных входов</div>
+<div class="card"><b>41</b>HTTP-ошибок</div>
+<div class="card"><b>3</b>critical-алертов</div>
+<div class="card"><b>2</b>warning-алертов</div>
+</div>
+<h2>Алерты</h2>
+<table><tr><th>Уровень</th><th>Правило</th><th>IP</th><th>Детали</th><th>Период</th></tr><tr><td>CRITICAL</td><td>success_after_bruteforce</td><td>203.0.113.66</td><td>Успешный вход &#x27;root&#x27; после 15 неудачных попыток с того же IP</td><td>2026-12-23T13:00:00 … 2026-12-23T13:31:10</td></tr><tr><td>CRITICAL</td><td>brute_force</td><td>203.0.113.66</td><td>11 неудачных входов за 10 мин (порог 10), пользователи: admin, root</td><td>2026-12-23T13:08:56 … 2026-12-23T13:18:06</td></tr><tr><td>CRITICAL</td><td>brute_force</td><td>198.51.100.23</td><td>11 неудачных входов за 10 мин (порог 10), пользователи: alex, anna, dmitry, elena, igor</td><td>2026-12-23T14:00:20 … 2026-12-23T14:10:20</td></tr><tr><td>WARNING</td><td>password_spraying</td><td>198.51.100.23</td><td>Неудачные входы по 12 разным пользователям: alex, anna, dmitry, elena, igor, ivan, maria, natalia</td><td>2026-12-23T14:00:20 … 2026-12-23T14:11:20</td></tr><tr><td>WARNING</td><td>http_scanning</td><td>203.0.113.99</td><td>40 запросов с 404 по 40 разным путям (перебор URL)</td><td>2026-12-23T15:00:00+04:00 … 2026-12-23T15:39:00+04:00</td></tr></table>
+<h2>События по часам</h2><div class='bar-row'><span>2026-12-23T09</span><div class='bar' style='width:15%'></div><b>6</b></div><div class='bar-row'><span>2026-12-23T13</span><div class='bar' style='width:65%'></div><b>26</b></div><div class='bar-row'><span>2026-12-23T14</span><div class='bar' style='width:30%'></div><b>12</b></div><div class='bar-row'><span>2026-12-23T15</span><div class='bar' style='width:100%'></div><b>40</b></div><div class='bar-row'><span>2026-12-23T18</span><div class='bar' style='width:5%'></div><b>2</b></div>
+<h2>Топ IP</h2><table><tr><th>IP</th><th>Событий</th></tr><tr><td>203.0.113.99</td><td>40</td></tr><tr><td>203.0.113.66</td><td>26</td></tr><tr><td>198.51.100.23</td><td>12</td></tr><tr><td>192.0.2.10</td><td>8</td></tr></table>
+<h2>Топ пользователей</h2><table><tr><th>Пользователь</th><th>Событий</th></tr><tr><td>root</td><td>16</td></tr><tr><td>admin</td><td>10</td></tr><tr><td>ivan</td><td>3</td></tr><tr><td>maria</td><td>2</td></tr><tr><td>alex</td><td>1</td></tr><tr><td>olga</td><td>1</td></tr><tr><td>dmitry</td><td>1</td></tr><tr><td>sergey</td><td>1</td></tr><tr><td>anna</td><td>1</td></tr><tr><td>petr</td><td>1</td></tr></table>
+<h2>Топ путей</h2><table><tr><th>Путь</th><th>Запросов</th></tr><tr><td>/</td><td>1</td></tr><tr><td>/index.html</td><td>1</td></tr><tr><td>/about</td><td>1</td></tr><tr><td>/contacts</td><td>1</td></tr><tr><td>/probe0.php</td><td>1</td></tr><tr><td>/probe1.php</td><td>1</td></tr><tr><td>/probe2.php</td><td>1</td></tr><tr><td>/probe3.php</td><td>1</td></tr><tr><td>/probe4.php</td><td>1</td></tr><tr><td>/probe5.php</td><td>1</td></tr></table>
+<h2>HTTP-статусы</h2><table><tr><th>Статус</th><th>Кол-во</th></tr><tr><td>404</td><td>41</td></tr><tr><td>200</td><td>4</td></tr></table>
+<footer>Пропущено строк (неизвестный формат): 0</footer>
+</body></html>
